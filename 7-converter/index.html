@@ -16,20 +16,34 @@
             const RUBtoEUR = 0.011;
             switch(true){
                 case currency == 'RUB':
-                    case targetCurrency == 'USD':
-                        return  money * RUBtoUSD;
-                    case targetCurrency == 'EUR': 
-                        return money * RUBtoEUR;
+                    switch(true){
+                        case targetCurrency == 'USD':
+                            return  money * RUBtoUSD;
+                        case targetCurrency == 'EUR': 
+                            return money * RUBtoEUR;
+                        default:
+                            return null;
+                    }
                 case currency == 'USD':
-                    case targetCurrency == 'RUB':
-                        return money * USDtoRUB;
-                    case targetCurrency == 'EUR':
-                        return money * USDtoEUR;
+                    switch (true){
+                        case targetCurrency == 'RUB':
+                            return money * USDtoRUB;
+                        case targetCurrency == 'EUR':
+                            return money * USDtoEUR;
+                        default:
+                            return null;
+                    }
                 case currency == 'EUR':
-                    case targetCurrency == 'RUB':
-                        return money * EURtoRUB;
-                    case targetCurrency == 'USD':
-                        return money * EURtoUSD;
+                    switch (true) {
+                        case targetCurrency == 'RUB':
+                            return money * EURtoRUB;
+                        case targetCurrency == 'USD':
+                            return money * EURtoUSD;
+                        default:
+                            return null;
+                    }
+                default:
+                    return null;
             }
         }
         console.log(`1000 Евро в рубли ${convertCurrency(1000, 'EUR', 'RUB')}`);
