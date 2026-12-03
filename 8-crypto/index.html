@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function crypt(password){
+            const midPass = (password.length - (password.length % 2)) / 2;
+            const firstHalf = password.slice(0, midPass);
+            const secondReverseHalf = password.slice(midPass).split('').reverse().join('');
+            return secondReverseHalf + firstHalf;
+        }
+        function uncrypt(passin, password){
+            const midPass = (passin.length - (passin.length % 2)) / 2;
+            const splitPoint = passin.length - midPass;
+
+            const secondReverseHalf = passin.slice(0, splitPoint).split('').reverse().join('');
+            const firstHalf = passin.slice(splitPoint);
+            const passout = firstHalf + secondReverseHalf;
+
+            return password === passout;
+            
+            
+        }
+        console.log(crypt('password'));
+        console.log(uncrypt(crypt('password'), 'password'));
+        console.log(uncrypt(crypt('fallll'), 'password'));
+        console.log(crypt('abcde'));
+        console.log(uncrypt(crypt('abcde'), 'abcde'));
+    </script>
+</body>
+</html>
