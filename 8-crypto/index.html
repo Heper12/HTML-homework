@@ -9,26 +9,27 @@
     <script>
         function crypt(password){
             const midPass = (password.length - (password.length % 2)) / 2;
-            const firstHalf = password.slice(0, midPass).split('').join('');
+            const firstHalf = password.slice(0, midPass);
             const secondReverseHalf = password.slice(midPass).split('').reverse().join('');
             return secondReverseHalf + firstHalf;
         }
         function uncrypt(passin, password){
             const midPass = (passin.length - (passin.length % 2)) / 2;
-            const firstHalf = passin.slice(0, midPass).split('').reverse().join('');
-            const secondReverseHalf = passin.slice(midPass).split('').join('');
-            const passout = secondReverseHalf + firstHalf;
-            if(password == passout){
-                return true;
-            } else {
-                return false;
-            }
+            const splitPoint = passin.length - midPass;
+
+            const secondReverseHalf = passin.slice(0, splitPoint).split('').reverse().join('');
+            const firstHalf = passin.slice(splitPoint);
+            const passout = firstHalf + secondReverseHalf;
+
+            return password === passout;
             
             
         }
         console.log(crypt('password'));
         console.log(uncrypt(crypt('password'), 'password'));
         console.log(uncrypt(crypt('fallll'), 'password'));
+        console.log(crypt('abcde'));
+        console.log(uncrypt(crypt('abcde'), 'abcde'));
     </script>
 </body>
 </html>
