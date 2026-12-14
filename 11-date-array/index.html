@@ -14,19 +14,30 @@
 
         function datesFilter(arr){
         return arr.map((el) =>{
-                if (el.includes('-')) return el.split('-');
-                if(el.includes('/'))return el.split('/');
-                return false;
+                let day, month, year;
+                if (el.includes('-')){
+                    [day, month, year] = el.split('-').map(Number);;
+                }else if(el.includes('/')){   
+                    [month, day, year] = el.split('/').map(Number);;
+                } else{
+                    return null;
+                }
+                if (!day || !month || !year) return null;
+                const date = new Date(year, month - 1, day);
+                const isValid =
+                    date.getFullYear() === year &&
+                    date.getMonth() === month - 1 &&
+                    date.getDate() === day;
+
+                if (!isValid) return null;
+                
+                const mm = String(month).padStart(2, '0');
+                const dd = String(day).padStart(2, '0');
+                const yy = String(year).slice(-2);
+
+                return `${mm}-${dd}-${yy}`;
             })
-        .filter((el) => 
-            el &&
-            el.length === 3 &&
-            el[0] > 0 && 
-            el[0] <= 31 && 
-            el[1] > 0 && 
-            el[1] <= 12
-        ).map((el) => 
-        el.join('-'));
+        .filter(Boolean);
         }
         console.log(datesFilter(dates))
     </script>
