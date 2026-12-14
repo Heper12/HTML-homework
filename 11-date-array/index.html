@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11-date-array</title>
+</head>
+<body>
+    <script>
+        const dates = ['10-02-2022', 'тест', '11/12/2023', '00/13/2022', '41/12/2023'];
+        let dateFiltered = [];
+        
+        
+
+        function datesFilter(arr){
+        return arr.map((el) =>{
+                if (el.includes('-')) return el.split('-');
+                if(el.includes('/'))return el.split('/');
+                return false;
+            })
+        .filter((el) => 
+            el &&
+            el.length === 3 &&
+            el[0] > 0 && 
+            el[0] <= 31 && 
+            el[1] > 0 && 
+            el[1] <= 12
+        ).map((el) => 
+        el.join('-'));
+        }
+        console.log(datesFilter(dates))
+    </script>
+</body>
+</html>
