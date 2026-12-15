@@ -7,29 +7,12 @@
 </head>
 <body>
     <script>
-        function crypt(password){
-            const midPass = (password.length - (password.length % 2)) / 2;
-            const firstHalf = password.slice(0, midPass);
-            const secondReverseHalf = password.slice(midPass).split('').reverse().join('');
-            return secondReverseHalf + firstHalf;
-        }
-        function uncrypt(passin, password){
-            const midPass = (passin.length - (passin.length % 2)) / 2;
-            const splitPoint = passin.length - midPass;
-
-            const secondReverseHalf = passin.slice(0, splitPoint).split('').reverse().join('');
-            const firstHalf = passin.slice(splitPoint);
-            const passout = firstHalf + secondReverseHalf;
-
-            return password === passout;
-            
-            
-        }
-        console.log(crypt('password'));
-        console.log(uncrypt(crypt('password'), 'password'));
-        console.log(uncrypt(crypt('fallll'), 'password'));
-        console.log(crypt('abcde'));
-        console.log(uncrypt(crypt('abcde'), 'abcde'));
+        const seats = [[12, 7], [5, 9, 4], [8]];
+for(let i = 0; i < seats.length; i++){
+  for(let j = 0; j < seats[i].length; j++){
+    console.log(`Ряд ${i + 1}: место ${j + 1} - ${seats[i][j]}`)
+  }
+}
     </script>
 </body>
 </html>
