@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7-converter</title>
+</head>
+<body>
+    <script>
+        function convertCurrency(money, currency, targetCurrency){
+            const USDtoRUB = 82.24;
+            const USDtoEUR = 0.91;
+            const EURtoRUB = 90.07;
+            const EURtoUSD = 1.09;
+            const RUBtoUSD = 0.012;
+            const RUBtoEUR = 0.011;
+            switch(true){
+                case currency == 'RUB':
+                    switch(true){
+                        case targetCurrency == 'USD':
+                            return  money * RUBtoUSD;
+                        case targetCurrency == 'EUR': 
+                            return money * RUBtoEUR;
+                        default:
+                            return null;
+                    }
+                case currency == 'USD':
+                    switch (true){
+                        case targetCurrency == 'RUB':
+                            return money * USDtoRUB;
+                        case targetCurrency == 'EUR':
+                            return money * USDtoEUR;
+                        default:
+                            return null;
+                    }
+                case currency == 'EUR':
+                    switch (true) {
+                        case targetCurrency == 'RUB':
+                            return money * EURtoRUB;
+                        case targetCurrency == 'USD':
+                            return money * EURtoUSD;
+                        default:
+                            return null;
+                    }
+                default:
+                    return null;
+            }
+        }
+        console.log(`1000 Евро в рубли ${convertCurrency(1000, 'EUR', 'RUB')}`);
+        console.log(`1000 Долларов в рубли ${convertCurrency(1000, 'USD', 'RUB')}`);
+        console.log(`1000 Евро в доллоры ${convertCurrency(1000, 'EUR', 'USD')}`);
+        console.log(`1000 рублей в доллоры ${convertCurrency(1000, 'RUB', 'USD')}`);
+    </script>
+</body>
+</html>
