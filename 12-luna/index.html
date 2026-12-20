@@ -7,25 +7,25 @@
 </head>
 <body>
     <script>
-        const cardValid =  '4561-3155-9871-8674';
+        const cardValid =  '4561-2612-1234-5764';
         const cardInValid =  '4561-3157-9871-8674';
         function lunaAlgorythm(cardNumber){
             let isValidCard = false;
-            let cardFilter = cardNumber.split('-').join('');
+            cardFilter = cardNumber.split('-').join('').split('').map(Number);
             let cardCalc = 0;
-            if(cardFilter.length != 16){
+            if (cardFilter.length != 16){
                 return isValidCard;
             }
-            for(const index in cardFilter){
-                if((index % 2) == 0){
-                    cardFilter[index] = +cardFilter[index] * 2;
-                if(+cardFilter[index] > 9){
-                    cardFilter[index] = +cardFilter[index] - 9;
+            cardFilter = cardFilter.map((el, index) => {
+                if(index % 2 == 0 || index == 0){
+                    el *= 2;
+                    if (el > 9){
+                        el -= 9;
+                    }
                 }
-                }
-                cardCalc = cardCalc + Number(cardFilter[index]); 
-            }
-            if(cardCalc % 10 == 0){
+                cardCalc += el;
+            })
+            if (cardCalc % 10 == 0){
                 isValidCard = true;
             }
             return isValidCard;
