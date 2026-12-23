@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const cardValid =  '4561-2612-1234-5764';
+        const cardInValid =  '4561-3157-9871-8674';
+        function lunaAlgorythm(cardNumber){
+            let isValidCard = false;
+            cardFilter = cardNumber.split('-').join('').split('').map(Number);
+            let cardCalc = 0;
+            if (cardFilter.length != 16){
+                return isValidCard;
+            }
+            cardFilter = cardFilter.map((el, index) => {
+                if(index % 2 == 0 || index == 0){
+                    el *= 2;
+                    if (el > 9){
+                        el -= 9;
+                    }
+                }
+                cardCalc += el;
+            })
+            if (cardCalc % 10 == 0){
+                isValidCard = true;
+            }
+            return isValidCard;
+        }
+        console.log(lunaAlgorythm(cardValid))
+        console.log(lunaAlgorythm(cardInValid))
+    </script>
+</body>
+</html>
