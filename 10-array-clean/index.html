@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const array = [4, 5, 19, 55, 69, 67, 0, 48, 145, 832]
+        function conditionForDelete(el){
+            if (el < 35){
+                return true;
+            } else{
+                return false;
+            }
+        }
+        function filterElements(fn, arr){
+            for (let i = arr.length-1; i >= 0; i--){
+                if(fn(arr[i])){
+                    arr.splice(i, 1);
+                }
+            }
+            return arr;
+        }
+        const filteredArr = filterElements(conditionForDelete,array);
+        console.log(filteredArr)
+    </script>
+</body>
+</html>
