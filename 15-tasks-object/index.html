@@ -23,7 +23,7 @@
                         return
                     }
                 } else if(this.tasks.length != 0){
-                    id = this.tasks[this.tasks.length-1].id + 1;
+                    id = Math.max(0, ...this.tasks.map(t => t.id)) + 1;
                 } else {
                     id = 1;
                 }
@@ -31,6 +31,9 @@
             },
             removeTask: function(id){
                 let i = this.tasks.findIndex(task => task.id === id);
+                if(i === -1){
+                    return 'Задача не найдена';
+                }
                 this.tasks.splice(i, 1);
             },
             upadteAny: function(id, param, value){
