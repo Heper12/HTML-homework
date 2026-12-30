@@ -31,7 +31,7 @@
             },
             removeTask: function(id){
                 let i = this.tasks.findIndex(task => task.id === id);
-                this.tasks.splice(i, i+1);
+                this.tasks.splice(i, 1);
             },
             upadteAny: function(id, param, value){
                 let taskIndex = this.tasks.findIndex(task => task.id === id);
